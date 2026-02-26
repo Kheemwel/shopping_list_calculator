@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.shopping_list_calculator"
+    namespace = "com.kheemwel.shopping_list_calculator"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.shopping_list_calculator"
+        applicationId = "com.kheemwel.shopping_list_calculator"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
