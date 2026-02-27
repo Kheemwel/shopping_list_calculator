@@ -46,9 +46,14 @@ class ItemCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            AestheticContainer(
+            Container(
               padding: const EdgeInsets.all(kSpaceXS),
-              borderRadius: BorderRadius.circular(8),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer.withValues(
+                  alpha: 0.2,
+                ),
+                borderRadius: BorderRadius.circular(8),
+              ),
               child: Text(item.emoji, style: const TextStyle(fontSize: 20)),
             ),
             const SizedBox(width: kSpaceMD),

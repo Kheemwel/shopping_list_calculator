@@ -40,23 +40,23 @@ class AestheticScaffold extends ConsumerWidget {
                   end: Alignment.bottomRight,
                   colors: [
                     theme.colorScheme.primary.withValues(
-                      alpha: isDark ? 0.4 : 0.25,
+                      alpha: isDark ? 0.3 : 0.15,
                     ),
                     isDark ? const Color(0xFF0F1115) : Colors.white,
                     theme.colorScheme.secondary.withValues(
-                      alpha: isDark ? 0.3 : 0.15,
+                      alpha: isDark ? 0.2 : 0.1,
                     ),
                   ],
                 ),
               ),
             ),
-            // Decorative blobs for background depth - More Vibrant
+            // Decorative blobs for background depth
             Positioned(
               top: -80,
               right: -40,
               child: _BackgroundBlob(
                 color: theme.colorScheme.primary.withValues(
-                  alpha: isDark ? 0.4 : 0.3,
+                  alpha: isDark ? 0.35 : 0.2,
                 ),
                 size: 350,
               ),
@@ -66,7 +66,7 @@ class AestheticScaffold extends ConsumerWidget {
               left: -80,
               child: _BackgroundBlob(
                 color: theme.colorScheme.secondary.withValues(
-                  alpha: isDark ? 0.3 : 0.25,
+                  alpha: isDark ? 0.25 : 0.15,
                 ),
                 size: 450,
               ),
@@ -76,6 +76,16 @@ class AestheticScaffold extends ConsumerWidget {
         ),
         floatingActionButton: floatingActionButton,
         bottomNavigationBar: bottomNavigationBar,
+      );
+    }
+
+    if (prefs.aestheticStyle == AestheticStyle.material) {
+      return Scaffold(
+        appBar: appBar,
+        body: body,
+        floatingActionButton: floatingActionButton,
+        bottomNavigationBar: bottomNavigationBar,
+        backgroundColor: theme.colorScheme.surface,
       );
     }
 
@@ -101,7 +111,7 @@ class _BackgroundBlob extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(shape: BoxShape.circle, color: color),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 70, sigmaY: 70),
+        filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
         child: Container(color: Colors.transparent),
       ),
     );
@@ -147,13 +157,15 @@ class AestheticContainer extends ConsumerWidget {
         decoration: BoxDecoration(
           borderRadius: bRadius,
           border: Border.all(
-            color: kGlassBorderColor,
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.15)
+                : Colors.white.withValues(alpha: 0.4),
             width: kGlassBorderWidth,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
+              color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.05),
+              blurRadius: 12,
               offset: const Offset(0, 4),
             ),
           ],
@@ -168,8 +180,12 @@ class AestheticContainer extends ConsumerWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withValues(alpha: isDark ? 0.12 : 0.25),
-                    Colors.white.withValues(alpha: isDark ? 0.04 : 0.08),
+                    (isDark ? Colors.black : Colors.white).withValues(
+                      alpha: isDark ? 0.25 : 0.45,
+                    ),
+                    (isDark ? Colors.black : Colors.white).withValues(
+                      alpha: isDark ? 0.1 : 0.15,
+                    ),
                   ],
                 ),
               ),
@@ -191,6 +207,29 @@ class AestheticContainer extends ConsumerWidget {
           ),
         ),
       );
+    } else if (prefs.aestheticStyle == AestheticStyle.material) {
+      return Container(
+        width: width,
+        height: height,
+        margin: margin,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerLow,
+          borderRadius: bRadius,
+          border: Border.all(
+            color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+            width: 1,
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: bRadius,
+            onTap: onTap,
+            onLongPress: onLongPress,
+            child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
+          ),
+        ),
+      );
     } else {
       // Neumorphism
       final bgColor = isDark ? kNeuDarkBg : kNeuLightBg;
@@ -206,7 +245,7 @@ class AestheticContainer extends ConsumerWidget {
           color: bgColor,
           borderRadius: bRadius,
           boxShadow: isPressed
-              ? [] // Pressed state usually has inset shadows, but standard Neu uses no shadow or subtle border
+              ? []
               : [
                   BoxShadow(
                     color: shadowLight,

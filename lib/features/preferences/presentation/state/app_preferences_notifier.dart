@@ -44,9 +44,11 @@ class AppPreferencesNotifier extends _$AppPreferencesNotifier {
   }
 
   Future<void> toggleAestheticStyle() async {
-    final newStyle = state.aestheticStyle == AestheticStyle.glassmorphism
-        ? AestheticStyle.neumorphism
-        : AestheticStyle.glassmorphism;
-    await setAestheticStyle(newStyle);
+    final nextStyle = switch (state.aestheticStyle) {
+      AestheticStyle.glassmorphism => AestheticStyle.neumorphism,
+      AestheticStyle.neumorphism => AestheticStyle.material,
+      AestheticStyle.material => AestheticStyle.glassmorphism,
+    };
+    await setAestheticStyle(nextStyle);
   }
 }

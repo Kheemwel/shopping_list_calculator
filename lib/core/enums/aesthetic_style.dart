@@ -1,1 +1,1 @@
-enum AestheticStyle { glassmorphism, neumorphism }
+enum AestheticStyle { glassmorphism, neumorphism, material }

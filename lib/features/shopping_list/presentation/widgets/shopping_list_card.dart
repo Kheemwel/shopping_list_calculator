@@ -47,9 +47,14 @@ class ShoppingListCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                AestheticContainer(
+                Container(
                   padding: const EdgeInsets.all(kSpaceSM),
-                  borderRadius: BorderRadius.circular(12),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer.withValues(
+                      alpha: 0.2,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   child: Text(list.emoji, style: const TextStyle(fontSize: 28)),
                 ),
                 const SizedBox(width: kSpaceMD),

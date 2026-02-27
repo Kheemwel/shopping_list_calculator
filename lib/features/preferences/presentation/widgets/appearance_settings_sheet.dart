@@ -91,13 +91,24 @@ class AppearanceSettingsSheet extends ConsumerWidget {
                       .read(appPreferencesProvider.notifier)
                       .setAestheticStyle(v),
                 ),
-                const SizedBox(width: kSpaceMD),
+                const SizedBox(width: kSpaceSM),
                 _buildToggleOption<AestheticStyle>(
                   ref: ref,
                   value: AestheticStyle.neumorphism,
                   selectedValue: prefs.aestheticStyle,
                   label: 'Neu',
                   icon: Icons.layers_outlined,
+                  onTap: (v) => ref
+                      .read(appPreferencesProvider.notifier)
+                      .setAestheticStyle(v),
+                ),
+                const SizedBox(width: kSpaceSM),
+                _buildToggleOption<AestheticStyle>(
+                  ref: ref,
+                  value: AestheticStyle.material,
+                  selectedValue: prefs.aestheticStyle,
+                  label: 'Pure',
+                  icon: Icons.blur_off_outlined,
                   onTap: (v) => ref
                       .read(appPreferencesProvider.notifier)
                       .setAestheticStyle(v),

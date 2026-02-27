@@ -12,7 +12,7 @@ class AppPreferencesModel {
   AppPreferencesModel({
     this.id = 1,
     this.themeModeIndex = 1, // Default Light
-    this.aestheticStyleIndex = 0, // Default Glassmorphism
+    this.aestheticStyleIndex = 2, // Default Material
     this.colorSchemeId = 1, // Default Blue
   });
 }
