@@ -10,6 +10,7 @@ class AestheticScaffold extends ConsumerWidget {
   final Widget? body;
   final PreferredSizeWidget? appBar;
   final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
   final Widget? bottomNavigationBar;
 
   const AestheticScaffold({
@@ -17,6 +18,7 @@ class AestheticScaffold extends ConsumerWidget {
     this.body,
     this.appBar,
     this.floatingActionButton,
+    this.floatingActionButtonLocation,
     this.bottomNavigationBar,
   });
 
@@ -75,6 +77,7 @@ class AestheticScaffold extends ConsumerWidget {
           ],
         ),
         floatingActionButton: floatingActionButton,
+        floatingActionButtonLocation: floatingActionButtonLocation,
         bottomNavigationBar: bottomNavigationBar,
       );
     }
@@ -84,6 +87,7 @@ class AestheticScaffold extends ConsumerWidget {
         appBar: appBar,
         body: body,
         floatingActionButton: floatingActionButton,
+        floatingActionButtonLocation: floatingActionButtonLocation,
         bottomNavigationBar: bottomNavigationBar,
         backgroundColor: theme.colorScheme.surface,
       );
@@ -93,6 +97,7 @@ class AestheticScaffold extends ConsumerWidget {
       appBar: appBar,
       body: body,
       floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: floatingActionButtonLocation,
       bottomNavigationBar: bottomNavigationBar,
     );
   }

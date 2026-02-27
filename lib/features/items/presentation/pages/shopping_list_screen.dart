@@ -30,86 +30,86 @@ class ShoppingListScreen extends ConsumerWidget {
           appBar: AppBar(
             title: Text('${currentList.emoji} ${currentList.name}'),
           ),
-          body: Column(
-            children: [
-              Expanded(
-                child: itemsAsync.when(
-                  data: (items) {
-                    if (items.isEmpty) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Text('📦', style: TextStyle(fontSize: 80)),
-                            const SizedBox(height: kSpaceMD),
-                            Text(
-                              'Your list is empty.',
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: kSpaceXS),
-                            Text(
-                              'Tap + to add items.',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
+          body: itemsAsync.when(
+            data: (items) {
+              if (items.isEmpty) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text('📦', style: TextStyle(fontSize: 80)),
+                      const SizedBox(height: kSpaceMD),
+                      Text(
+                        'Your list is empty.',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: kSpaceXS),
+                      Text(
+                        'Tap + to add items.',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              return ListView.separated(
+                padding: const EdgeInsets.fromLTRB(
+                  kSpaceMD,
+                  kSpaceMD,
+                  kSpaceMD,
+                  kSpaceLG * 5,
+                ),
+                itemCount: items.length,
+                separatorBuilder: (_, index) =>
+                    const SizedBox(height: kSpaceSM),
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return ItemCard(
+                    item: item,
+                    currencyUnit: currentList.currencyUnit,
+                    onLongPress: () async {
+                      final updated = await showDialog<dynamic>(
+                        context: context,
+                        builder: (_) => EditItemDialog(item: item),
+                      );
+                      if (updated != null) {
+                        ref
+                            .read(listItemsProvider(listId).notifier)
+                            .updateItem(updated);
+                      }
+                    },
+                    onDelete: () async {
+                      final confirmed = await showDialog<bool>(
+                        context: context,
+                        builder: (_) => const ConfirmDeleteDialog(
+                          title: 'Delete Item?',
+                          content: 'This action cannot be undone.',
                         ),
                       );
-                    }
-                    return ListView.separated(
-                      padding: const EdgeInsets.all(kSpaceMD),
-                      itemCount: items.length,
-                      separatorBuilder: (_, index) =>
-                          const SizedBox(height: kSpaceSM),
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return ItemCard(
-                          item: item,
-                          currencyUnit: currentList.currencyUnit,
-                          onLongPress: () async {
-                            final updated = await showDialog<dynamic>(
-                              context: context,
-                              builder: (_) => EditItemDialog(item: item),
-                            );
-                            if (updated != null) {
-                              ref
-                                  .read(listItemsProvider(listId).notifier)
-                                  .updateItem(updated);
-                            }
-                          },
-                          onDelete: () async {
-                            final confirmed = await showDialog<bool>(
-                              context: context,
-                              builder: (_) => const ConfirmDeleteDialog(
-                                title: 'Delete Item?',
-                                content: 'This action cannot be undone.',
-                              ),
-                            );
-                            if (confirmed == true) {
-                              ref
-                                  .read(listItemsProvider(listId).notifier)
-                                  .deleteItem(item.id);
-                            }
-                          },
-                        );
-                      },
-                    );
-                  },
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (err, stack) => Center(child: Text('Error: $err')),
-                ),
-              ),
-              BudgetSummaryBar(
-                budget: currentList.budget,
-                spent: totalSpent,
-                currencyUnit: currentList.currencyUnit,
-              ),
-            ],
+                      if (confirmed == true) {
+                        ref
+                            .read(listItemsProvider(listId).notifier)
+                            .deleteItem(item.id);
+                      }
+                    },
+                  );
+                },
+              );
+            },
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (err, stack) => Center(child: Text('Error: $err')),
           ),
+          bottomNavigationBar: BudgetSummaryBar(
+            budget: currentList.budget,
+            spent: totalSpent,
+            currencyUnit: currentList.currencyUnit,
+          ),
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
           floatingActionButton: AestheticContainer(
             width: 56,
             height: 56,
