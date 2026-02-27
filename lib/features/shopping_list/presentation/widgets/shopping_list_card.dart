@@ -27,26 +27,31 @@ class ShoppingListCard extends StatelessWidget {
       direction: DismissDirection.endToStart,
       confirmDismiss: (_) async {
         onDelete();
-        return false; // Handled by delete dialog
+        return false;
       },
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: kSpaceLG),
+        margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
         decoration: BoxDecoration(
-          color: theme.colorScheme.error,
-          borderRadius: BorderRadius.circular(16),
+          color: theme.colorScheme.error.withOpacity(0.8),
+          borderRadius: BorderRadius.circular(20),
         ),
-        child: const Icon(Icons.delete, color: Colors.white),
+        child: const Icon(Icons.delete_outline, color: Colors.white, size: 28),
       ),
       child: AestheticContainer(
         onTap: onTap,
-        padding: const EdgeInsets.all(kSpaceMD),
+        padding: const EdgeInsets.all(kSpaceLG),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Text(list.emoji, style: const TextStyle(fontSize: 32)),
+                AestheticContainer(
+                  padding: const EdgeInsets.all(kSpaceSM),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Text(list.emoji, style: const TextStyle(fontSize: 28)),
+                ),
                 const SizedBox(width: kSpaceMD),
                 Expanded(
                   child: Column(
@@ -54,46 +59,83 @@ class ShoppingListCard extends StatelessWidget {
                     children: [
                       Text(
                         list.name,
-                        style: theme.textTheme.titleMedium,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         '${list.createdAt.month}/${list.createdAt.day}/${list.createdAt.year}',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant.withOpacity(
+                            0.7,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
+                Icon(
+                  Icons.chevron_right,
+                  color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
+                ),
               ],
             ),
-            const Divider(height: kSpaceLG),
+            const SizedBox(height: kSpaceMD),
+            Container(
+              height: 1,
+              color: theme.colorScheme.onSurface.withOpacity(0.05),
+            ),
+            const SizedBox(height: kSpaceMD),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Budget', style: theme.textTheme.labelMedium),
-                    Text(
-                      '${list.currencyUnit} ${list.budget.toStringAsFixed(2)}',
-                      style: theme.textTheme.bodyLarge,
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text('Total Expenses', style: theme.textTheme.labelMedium),
-                    Text(
-                      '${list.currencyUnit} ${totalExpenses.toStringAsFixed(2)}',
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: isOverBudget ? theme.colorScheme.error : null,
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Budget',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                      Text(
+                        '${list.currencyUnit} ${list.budget.toStringAsFixed(2)}',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: kSpaceSM),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        'Spent',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(
+                        '${list.currencyUnit} ${totalExpenses.toStringAsFixed(2)}',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w900,
+                          color: isOverBudget
+                              ? theme.colorScheme.error
+                              : theme.colorScheme.primary,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

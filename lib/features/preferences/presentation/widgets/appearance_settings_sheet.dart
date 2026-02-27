@@ -4,6 +4,7 @@ import 'package:shopping_list_calculator/core/enums/aesthetic_style.dart';
 import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
 import 'package:shopping_list_calculator/core/theme/app_theme.dart';
 import 'package:shopping_list_calculator/features/preferences/presentation/state/app_preferences_notifier.dart';
+import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
 
 class AppearanceSettingsSheet extends ConsumerWidget {
   const AppearanceSettingsSheet({super.key});
@@ -13,90 +14,108 @@ class AppearanceSettingsSheet extends ConsumerWidget {
     final prefs = ref.watch(appPreferencesProvider);
     final theme = Theme.of(context);
 
-    return Container(
+    return AestheticContainer(
       padding: const EdgeInsets.symmetric(
         horizontal: kSpaceLG,
         vertical: kSpaceMD,
       ),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.onSurfaceVariant.withOpacity(0.4),
-                borderRadius: BorderRadius.circular(2),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.onSurfaceVariant.withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: kSpaceMD),
-          Row(
-            children: [
-              const Icon(Icons.palette_outlined),
-              const SizedBox(width: kSpaceSM),
-              Text('Appearance', style: theme.textTheme.titleLarge),
-            ],
-          ),
-          const SizedBox(height: kSpaceLG),
-          Text('Theme Mode', style: theme.textTheme.labelLarge),
-          const SizedBox(height: kSpaceSM),
-          SegmentedButton<ThemeMode>(
-            segments: const [
-              ButtonSegment(
-                value: ThemeMode.light,
-                label: Text('Light'),
-                icon: Icon(Icons.light_mode),
+            const SizedBox(height: kSpaceMD),
+            Row(
+              children: [
+                const Icon(Icons.palette_outlined),
+                const SizedBox(width: kSpaceSM),
+                Text(
+                  'Appearance',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: kSpaceLG),
+            Text('Theme Mode', style: theme.textTheme.labelLarge),
+            const SizedBox(height: kSpaceSM),
+            Row(
+              children: [
+                _buildToggleOption<ThemeMode>(
+                  ref: ref,
+                  value: ThemeMode.light,
+                  selectedValue: prefs.themeMode,
+                  label: 'Light',
+                  icon: Icons.light_mode_outlined,
+                  onTap: (v) =>
+                      ref.read(appPreferencesProvider.notifier).setThemeMode(v),
+                ),
+                const SizedBox(width: kSpaceMD),
+                _buildToggleOption<ThemeMode>(
+                  ref: ref,
+                  value: ThemeMode.dark,
+                  selectedValue: prefs.themeMode,
+                  label: 'Dark',
+                  icon: Icons.dark_mode_outlined,
+                  onTap: (v) =>
+                      ref.read(appPreferencesProvider.notifier).setThemeMode(v),
+                ),
+              ],
+            ),
+            const SizedBox(height: kSpaceLG),
+            Text('Aesthetic Style', style: theme.textTheme.labelLarge),
+            const SizedBox(height: kSpaceSM),
+            Row(
+              children: [
+                _buildToggleOption<AestheticStyle>(
+                  ref: ref,
+                  value: AestheticStyle.glassmorphism,
+                  selectedValue: prefs.aestheticStyle,
+                  label: 'Glass',
+                  icon: Icons.auto_awesome_outlined,
+                  onTap: (v) => ref
+                      .read(appPreferencesProvider.notifier)
+                      .setAestheticStyle(v),
+                ),
+                const SizedBox(width: kSpaceMD),
+                _buildToggleOption<AestheticStyle>(
+                  ref: ref,
+                  value: AestheticStyle.neumorphism,
+                  selectedValue: prefs.aestheticStyle,
+                  label: 'Neu',
+                  icon: Icons.layers_outlined,
+                  onTap: (v) => ref
+                      .read(appPreferencesProvider.notifier)
+                      .setAestheticStyle(v),
+                ),
+              ],
+            ),
+            const SizedBox(height: kSpaceLG),
+            Text('Color Scheme', style: theme.textTheme.labelLarge),
+            const SizedBox(height: kSpaceSM),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 70,
+                mainAxisSpacing: kSpaceSM,
+                crossAxisSpacing: kSpaceSM,
+                childAspectRatio: 1,
               ),
-              ButtonSegment(
-                value: ThemeMode.dark,
-                label: Text('Dark'),
-                icon: Icon(Icons.dark_mode),
-              ),
-            ],
-            selected: {prefs.themeMode},
-            onSelectionChanged: (set) => ref
-                .read(appPreferencesProvider.notifier)
-                .setThemeMode(set.first),
-            showSelectedIcon: false,
-          ),
-          const SizedBox(height: kSpaceLG),
-          Text('Aesthetic Style', style: theme.textTheme.labelLarge),
-          const SizedBox(height: kSpaceSM),
-          SegmentedButton<AestheticStyle>(
-            segments: const [
-              ButtonSegment(
-                value: AestheticStyle.glassmorphism,
-                label: Text('Glassmorphism'),
-                icon: Icon(Icons.auto_awesome),
-              ),
-              ButtonSegment(
-                value: AestheticStyle.neumorphism,
-                label: Text('Neumorphism'),
-                icon: Icon(Icons.layers),
-              ),
-            ],
-            selected: {prefs.aestheticStyle},
-            onSelectionChanged: (set) => ref
-                .read(appPreferencesProvider.notifier)
-                .setAestheticStyle(set.first),
-            showSelectedIcon: false,
-          ),
-          const SizedBox(height: kSpaceLG),
-          Text('Color Scheme', style: theme.textTheme.labelLarge),
-          const SizedBox(height: kSpaceSM),
-          SizedBox(
-            height: 50,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
               itemCount: AppTheme.colorSchemes.length,
-              separatorBuilder: (_, __) => const SizedBox(width: kSpaceSM),
               itemBuilder: (context, index) {
                 final id = AppTheme.colorSchemes.keys.elementAt(index);
                 final scheme = AppTheme.colorSchemes[id]!;
@@ -106,42 +125,93 @@ class AppearanceSettingsSheet extends ConsumerWidget {
                   onTap: () => ref
                       .read(appPreferencesProvider.notifier)
                       .setColorScheme(id),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: scheme.primary,
-                      shape: BoxShape.circle,
-                      border: isSelected
-                          ? Border.all(
-                              color: theme.colorScheme.onSurface,
-                              width: 2,
-                            )
-                          : null,
-                      boxShadow: [
-                        if (scheme.secondary != null)
-                          BoxShadow(
-                            color: scheme.secondary!,
-                            offset: const Offset(2, 2),
-                            blurRadius: 4,
-                          ),
-                      ],
+                  child: AestheticContainer(
+                    borderRadius: BorderRadius.circular(27),
+                    padding: EdgeInsets.zero,
+                    child: Center(
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: scheme.secondary != null
+                              ? LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [scheme.primary, scheme.secondary!],
+                                )
+                              : null,
+                          color: scheme.secondary == null
+                              ? scheme.primary
+                              : null,
+                        ),
+                        child: isSelected
+                            ? Icon(
+                                Icons.check,
+                                color: scheme.primary.computeLuminance() > 0.5
+                                    ? Colors.black
+                                    : Colors.white,
+                                size: 20,
+                              )
+                            : null,
+                      ),
                     ),
-                    child: isSelected
-                        ? const Icon(Icons.check, color: Colors.white, size: 20)
-                        : null,
                   ),
                 );
               },
             ),
-          ),
-          const SizedBox(height: kSpaceSM),
-          Text(
-            AppTheme.colorSchemes[prefs.colorSchemeId]?.name ?? '',
-            style: theme.textTheme.bodySmall,
-          ),
-          const SizedBox(height: kSpaceXL),
-        ],
+            const SizedBox(height: kSpaceSM),
+            Text(
+              AppTheme.colorSchemes[prefs.colorSchemeId]?.name ?? '',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: kSpaceXL),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildToggleOption<T>({
+    required WidgetRef ref,
+    required T value,
+    required T selectedValue,
+    required String label,
+    required IconData icon,
+    required Function(T) onTap,
+  }) {
+    final isSelected = value == selectedValue;
+    final theme = Theme.of(ref.context);
+
+    return Expanded(
+      child: AestheticContainer(
+        onTap: () => onTap(value),
+        borderRadius: BorderRadius.circular(16),
+        padding: const EdgeInsets.symmetric(vertical: kSpaceMD),
+        child: Column(
+          children: [
+            Icon(
+              icon,
+              color: isSelected
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.onSurfaceVariant,
+              size: 24,
+            ),
+            const SizedBox(height: kSpaceXS),
+            Text(
+              label,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: isSelected
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.onSurfaceVariant,
+                fontWeight: isSelected ? FontWeight.bold : null,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

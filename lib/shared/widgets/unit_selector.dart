@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
 import 'package:shopping_list_calculator/core/utils/currency_presets.dart';
 
+import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
+
 class UnitSelector extends StatefulWidget {
   const UnitSelector({super.key});
 
@@ -22,26 +24,32 @@ class _UnitSelectorState extends State<UnitSelector> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Container(
+    return AestheticContainer(
       padding: const EdgeInsets.all(kSpaceLG),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-      ),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Select Currency', style: theme.textTheme.titleLarge),
+          Text(
+            'Select Currency',
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: kSpaceMD),
           Wrap(
             spacing: kSpaceSM,
             runSpacing: kSpaceSM,
             children: kCurrencyPresets.map((unit) {
-              return ChoiceChip(
-                label: Text(unit),
-                selected: false,
-                onSelected: (_) => Navigator.pop(context, unit),
+              return AestheticContainer(
+                onTap: () => Navigator.pop(context, unit),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kSpaceMD,
+                  vertical: kSpaceXS,
+                ),
+                borderRadius: BorderRadius.circular(12),
+                child: Text(unit, style: theme.textTheme.bodyLarge),
               );
             }).toList(),
           ),
@@ -50,7 +58,7 @@ class _UnitSelectorState extends State<UnitSelector> {
             controller: _customController,
             decoration: InputDecoration(
               hintText: 'Type custom unit…',
-              prefixIcon: const Icon(Icons.edit),
+              prefixIcon: const Icon(Icons.edit_outlined),
               suffixIcon: IconButton(
                 icon: const Icon(Icons.check),
                 onPressed: () {
@@ -58,9 +66,6 @@ class _UnitSelectorState extends State<UnitSelector> {
                     Navigator.pop(context, _customController.text);
                   }
                 },
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
               ),
             ),
             onSubmitted: (value) {

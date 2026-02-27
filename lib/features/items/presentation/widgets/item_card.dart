@@ -31,11 +31,12 @@ class ItemCard extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: kSpaceLG),
+        margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
         decoration: BoxDecoration(
-          color: theme.colorScheme.error,
-          borderRadius: BorderRadius.circular(16),
+          color: theme.colorScheme.error.withOpacity(0.8),
+          borderRadius: BorderRadius.circular(20),
         ),
-        child: const Icon(Icons.delete, color: Colors.white),
+        child: const Icon(Icons.delete_outline, color: Colors.white, size: 24),
       ),
       child: AestheticContainer(
         onLongPress: onLongPress,
@@ -45,15 +46,25 @@ class ItemCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Text(item.emoji, style: const TextStyle(fontSize: 24)),
+            AestheticContainer(
+              padding: const EdgeInsets.all(kSpaceXS),
+              borderRadius: BorderRadius.circular(8),
+              child: Text(item.emoji, style: const TextStyle(fontSize: 20)),
+            ),
             const SizedBox(width: kSpaceMD),
             Expanded(
-              child: Text(item.name, style: theme.textTheme.titleMedium),
+              child: Text(
+                item.name,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
             Text(
               '$currencyUnit ${item.price.toStringAsFixed(2)}',
               style: theme.textTheme.bodyLarge?.copyWith(
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w900,
+                color: theme.colorScheme.primary,
               ),
             ),
           ],

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
 import 'package:shopping_list_calculator/core/utils/emoji_data.dart';
 
+import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
+
 class EmojiSelector extends StatefulWidget {
   const EmojiSelector({super.key});
 
@@ -30,7 +32,7 @@ class _EmojiSelectorState extends State<EmojiSelector> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AestheticScaffold(
       appBar: AppBar(
         title: const Text('Pick an Emoji'),
         bottom: PreferredSize(
@@ -43,11 +45,6 @@ class _EmojiSelectorState extends State<EmojiSelector> {
               decoration: InputDecoration(
                 hintText: 'Search emoji by name...',
                 prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide.none,
-                ),
-                filled: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16),
               ),
             ),
@@ -79,21 +76,13 @@ class _EmojiSelectorState extends State<EmojiSelector> {
               itemCount: _filteredEmojis.length,
               itemBuilder: (context, index) {
                 final emoji = _filteredEmojis[index];
-                return InkWell(
+                return AestheticContainer(
                   onTap: () => Navigator.pop(context, emoji.char),
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.surfaceContainerHighest.withAlpha(50),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Center(
-                      child: Text(
-                        emoji.char,
-                        style: const TextStyle(fontSize: 32),
-                      ),
+                  borderRadius: BorderRadius.circular(16),
+                  child: Center(
+                    child: Text(
+                      emoji.char,
+                      style: const TextStyle(fontSize: 32),
                     ),
                   ),
                 );

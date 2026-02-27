@@ -9,6 +9,7 @@ import 'package:shopping_list_calculator/features/shopping_list/presentation/wid
 import 'package:shopping_list_calculator/features/shopping_list/presentation/widgets/shopping_list_card.dart';
 import 'package:shopping_list_calculator/features/items/presentation/state/items_notifier.dart';
 import 'package:shopping_list_calculator/shared/widgets/confirm_delete_dialog.dart';
+import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -18,29 +19,31 @@ class HomeScreen extends ConsumerWidget {
     final listsAsync = ref.watch(shoppingListsProvider);
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return AestheticScaffold(
       appBar: AppBar(
         title: const Text('🛒 My Lists'),
         actions: [
           IconButton(
             icon: Icon(
               ref.watch(appPreferencesProvider).themeMode == ThemeMode.light
-                  ? Icons.dark_mode
-                  : Icons.light_mode,
+                  ? Icons.dark_mode_outlined
+                  : Icons.light_mode_outlined,
             ),
             onPressed: () =>
                 ref.read(appPreferencesProvider.notifier).toggleThemeMode(),
           ),
           IconButton(
-            icon: const Icon(Icons.auto_awesome),
+            icon: const Icon(Icons.auto_awesome_outlined),
             onPressed: () => ref
                 .read(appPreferencesProvider.notifier)
                 .toggleAestheticStyle(),
           ),
           IconButton(
-            icon: const Icon(Icons.palette),
+            icon: const Icon(Icons.palette_outlined),
             onPressed: () => showModalBottomSheet(
               context: context,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
               isScrollControlled: true,
               builder: (_) => const AppearanceSettingsSheet(),
             ),
@@ -55,9 +58,15 @@ class HomeScreen extends ConsumerWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('🛒', style: TextStyle(fontSize: 64)),
+                  const Text('🛒', style: TextStyle(fontSize: 80)),
                   const SizedBox(height: kSpaceMD),
-                  Text('No lists yet.', style: theme.textTheme.titleMedium),
+                  Text(
+                    'No lists yet.',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: kSpaceXS),
                   Text(
                     'Tap + to create your first list.',
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -69,7 +78,12 @@ class HomeScreen extends ConsumerWidget {
             );
           }
           return ListView.separated(
-            padding: const EdgeInsets.all(kSpaceMD),
+            padding: const EdgeInsets.fromLTRB(
+              kSpaceMD,
+              kSpaceMD,
+              kSpaceMD,
+              kSpaceLG * 4,
+            ),
             itemCount: lists.length,
             separatorBuilder: (_, __) => const SizedBox(height: kSpaceMD),
             itemBuilder: (context, index) {
@@ -102,8 +116,11 @@ class HomeScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(child: Text('Error: $err')),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
+      floatingActionButton: AestheticContainer(
+        width: 64,
+        height: 64,
+        borderRadius: BorderRadius.circular(20),
+        onTap: () async {
           final result = await showDialog<Map<String, dynamic>>(
             context: context,
             builder: (_) => const AddListDialog(),
@@ -122,7 +139,11 @@ class HomeScreen extends ConsumerWidget {
             }
           }
         },
-        child: const Icon(Icons.add),
+        child: Icon(
+          Icons.add,
+          color: theme.colorScheme.onPrimaryContainer,
+          size: 32,
+        ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
+import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
 
 class ConfirmDeleteDialog extends StatelessWidget {
   final String title;
@@ -12,23 +14,32 @@ class ConfirmDeleteDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    final theme = Theme.of(context);
+
+    return AestheticDialog(
       title: Text(title),
-      content: Text(content),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
           child: const Text('Cancel'),
         ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, true),
-          style: FilledButton.styleFrom(
-            backgroundColor: Theme.of(context).colorScheme.error,
-            foregroundColor: Theme.of(context).colorScheme.onError,
+        AestheticContainer(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kSpaceLG,
+            vertical: kSpaceSM,
           ),
-          child: const Text('Delete'),
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => Navigator.pop(context, true),
+          child: Text(
+            'Delete',
+            style: TextStyle(
+              color: theme.colorScheme.error,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
       ],
+      child: Text(content),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:shopping_list_calculator/features/items/presentation/widgets/add
 import 'package:shopping_list_calculator/features/items/presentation/widgets/edit_item_dialog.dart';
 import 'package:shopping_list_calculator/features/items/presentation/widgets/budget_summary_bar.dart';
 import 'package:shopping_list_calculator/shared/widgets/confirm_delete_dialog.dart';
+import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
 
 class ShoppingListScreen extends ConsumerWidget {
   final int listId;
@@ -25,7 +26,7 @@ class ShoppingListScreen extends ConsumerWidget {
       data: (lists) {
         final currentList = lists.firstWhere((l) => l.id == listId);
 
-        return Scaffold(
+        return AestheticScaffold(
           appBar: AppBar(
             title: Text('${currentList.emoji} ${currentList.name}'),
           ),
@@ -39,12 +40,15 @@ class ShoppingListScreen extends ConsumerWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Text('📦', style: TextStyle(fontSize: 64)),
+                            const Text('📦', style: TextStyle(fontSize: 80)),
                             const SizedBox(height: kSpaceMD),
                             Text(
                               'Your list is empty.',
-                              style: theme.textTheme.titleMedium,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
+                            const SizedBox(height: kSpaceXS),
                             Text(
                               'Tap + to add items.',
                               style: theme.textTheme.bodyMedium?.copyWith(
@@ -106,8 +110,11 @@ class ShoppingListScreen extends ConsumerWidget {
               ),
             ],
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () async {
+          floatingActionButton: AestheticContainer(
+            width: 56,
+            height: 56,
+            borderRadius: BorderRadius.circular(16),
+            onTap: () async {
               final result = await showDialog<Map<String, dynamic>>(
                 context: context,
                 builder: (_) => const AddItemDialog(),
@@ -122,13 +129,15 @@ class ShoppingListScreen extends ConsumerWidget {
                     );
               }
             },
-            child: const Icon(Icons.add),
+            child: Icon(Icons.add, color: theme.colorScheme.onPrimaryContainer),
           ),
         );
       },
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (err, stack) => Scaffold(body: Center(child: Text('Error: $err'))),
+      loading: () => const AestheticScaffold(
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      error: (err, stack) =>
+          AestheticScaffold(body: Center(child: Text('Error: $err'))),
     );
   }
 }
