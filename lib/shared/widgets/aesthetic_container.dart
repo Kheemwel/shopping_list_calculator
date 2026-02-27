@@ -39,10 +39,12 @@ class AestheticScaffold extends ConsumerWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    theme.colorScheme.primary.withOpacity(isDark ? 0.4 : 0.25),
+                    theme.colorScheme.primary.withValues(
+                      alpha: isDark ? 0.4 : 0.25,
+                    ),
                     isDark ? const Color(0xFF0F1115) : Colors.white,
-                    theme.colorScheme.secondary.withOpacity(
-                      isDark ? 0.3 : 0.15,
+                    theme.colorScheme.secondary.withValues(
+                      alpha: isDark ? 0.3 : 0.15,
                     ),
                   ],
                 ),
@@ -53,8 +55,8 @@ class AestheticScaffold extends ConsumerWidget {
               top: -80,
               right: -40,
               child: _BackgroundBlob(
-                color: theme.colorScheme.primary.withOpacity(
-                  isDark ? 0.4 : 0.3,
+                color: theme.colorScheme.primary.withValues(
+                  alpha: isDark ? 0.4 : 0.3,
                 ),
                 size: 350,
               ),
@@ -63,8 +65,8 @@ class AestheticScaffold extends ConsumerWidget {
               bottom: 40,
               left: -80,
               child: _BackgroundBlob(
-                color: theme.colorScheme.secondary.withOpacity(
-                  isDark ? 0.3 : 0.25,
+                color: theme.colorScheme.secondary.withValues(
+                  alpha: isDark ? 0.3 : 0.25,
                 ),
                 size: 450,
               ),
@@ -150,7 +152,7 @@ class AestheticContainer extends ConsumerWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -166,8 +168,8 @@ class AestheticContainer extends ConsumerWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withOpacity(isDark ? 0.12 : 0.25),
-                    Colors.white.withOpacity(isDark ? 0.04 : 0.08),
+                    Colors.white.withValues(alpha: isDark ? 0.12 : 0.25),
+                    Colors.white.withValues(alpha: isDark ? 0.04 : 0.08),
                   ],
                 ),
               ),
@@ -176,7 +178,7 @@ class AestheticContainer extends ConsumerWidget {
                 child: InkWell(
                   onTap: onTap,
                   onLongPress: onLongPress,
-                  splashColor: theme.colorScheme.primary.withOpacity(0.1),
+                  splashColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                   highlightColor: Colors.transparent,
                   borderRadius: bRadius,
                   child: Padding(
@@ -226,7 +228,7 @@ class AestheticContainer extends ConsumerWidget {
             borderRadius: bRadius,
             onTap: onTap,
             onLongPress: onLongPress,
-            splashColor: shadowDark.withOpacity(0.2),
+            splashColor: shadowDark.withValues(alpha: 0.2),
             highlightColor: Colors.transparent,
             child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
           ),

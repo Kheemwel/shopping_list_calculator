@@ -33,7 +33,7 @@ class ItemCard extends StatelessWidget {
         padding: const EdgeInsets.only(right: kSpaceLG),
         margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
         decoration: BoxDecoration(
-          color: theme.colorScheme.error.withOpacity(0.8),
+          color: theme.colorScheme.error.withValues(alpha: 0.8),
           borderRadius: BorderRadius.circular(20),
         ),
         child: const Icon(Icons.delete_outline, color: Colors.white, size: 24),

@@ -85,7 +85,7 @@ class HomeScreen extends ConsumerWidget {
               kSpaceLG * 4,
             ),
             itemCount: lists.length,
-            separatorBuilder: (_, __) => const SizedBox(height: kSpaceMD),
+            separatorBuilder: (_, index) => const SizedBox(height: kSpaceMD),
             itemBuilder: (context, index) {
               final list = lists[index];
               final totalExpenses = ref.watch(listTotalProvider(list.id));

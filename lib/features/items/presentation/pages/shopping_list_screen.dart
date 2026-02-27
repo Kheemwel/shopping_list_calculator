@@ -62,7 +62,7 @@ class ShoppingListScreen extends ConsumerWidget {
                     return ListView.separated(
                       padding: const EdgeInsets.all(kSpaceMD),
                       itemCount: items.length,
-                      separatorBuilder: (_, __) =>
+                      separatorBuilder: (_, index) =>
                           const SizedBox(height: kSpaceSM),
                       itemBuilder: (context, index) {
                         final item = items[index];

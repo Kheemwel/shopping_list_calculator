@@ -34,7 +34,7 @@ class ShoppingListCard extends StatelessWidget {
         padding: const EdgeInsets.only(right: kSpaceLG),
         margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
         decoration: BoxDecoration(
-          color: theme.colorScheme.error.withOpacity(0.8),
+          color: theme.colorScheme.error.withValues(alpha: 0.8),
           borderRadius: BorderRadius.circular(20),
         ),
         child: const Icon(Icons.delete_outline, color: Colors.white, size: 28),
@@ -68,8 +68,8 @@ class ShoppingListCard extends StatelessWidget {
                       Text(
                         '${list.createdAt.month}/${list.createdAt.day}/${list.createdAt.year}',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant.withOpacity(
-                            0.7,
+                          color: theme.colorScheme.onSurfaceVariant.withValues(
+                            alpha: 0.7,
                           ),
                         ),
                       ),
@@ -78,14 +78,16 @@ class ShoppingListCard extends StatelessWidget {
                 ),
                 Icon(
                   Icons.chevron_right,
-                  color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.5,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: kSpaceMD),
             Container(
               height: 1,
-              color: theme.colorScheme.onSurface.withOpacity(0.05),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
             ),
             const SizedBox(height: kSpaceMD),
             Row(
