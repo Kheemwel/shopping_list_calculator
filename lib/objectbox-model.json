@@ -1,0 +1,128 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:6803586077559149412",
+      "lastPropertyId": "4:7381368520512576963",
+      "name": "AppPreferencesModel",
+      "properties": [
+        {
+          "id": "1:6633877795602498727",
+          "name": "id",
+          "type": 6,
+          "flags": 129
+        },
+        {
+          "id": "2:8813984849610614906",
+          "name": "themeModeIndex",
+          "type": 6
+        },
+        {
+          "id": "3:2729150851992793276",
+          "name": "aestheticStyleIndex",
+          "type": 6
+        },
+        {
+          "id": "4:7381368520512576963",
+          "name": "colorSchemeId",
+          "type": 6
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:8351678370448663314",
+      "lastPropertyId": "6:5647414950681662972",
+      "name": "ShoppingItemModel",
+      "properties": [
+        {
+          "id": "1:3319029267755700921",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4468770278072353468",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:8067414970468054416",
+          "name": "emoji",
+          "type": 9
+        },
+        {
+          "id": "4:6072901912136870915",
+          "name": "price",
+          "type": 8
+        },
+        {
+          "id": "5:9031742157400407170",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "6:5647414950681662972",
+          "name": "shoppingListId",
+          "indexId": "1:2408930865011495227",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "ShoppingListModel"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:8424145742887270594",
+      "lastPropertyId": "6:8244677076216686674",
+      "name": "ShoppingListModel",
+      "properties": [
+        {
+          "id": "1:2520065987660970739",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:454460736272121428",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:2563231864326177620",
+          "name": "emoji",
+          "type": 9
+        },
+        {
+          "id": "4:3197233373264444733",
+          "name": "budget",
+          "type": 8
+        },
+        {
+          "id": "5:8884732216918734726",
+          "name": "currencyUnit",
+          "type": 9
+        },
+        {
+          "id": "6:8244677076216686674",
+          "name": "createdAt",
+          "type": 10
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "3:8424145742887270594",
+  "lastIndexId": "1:2408930865011495227",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
+import 'package:shopping_list_calculator/features/shopping_list/presentation/state/shopping_list_notifier.dart';
+import 'package:shopping_list_calculator/features/items/presentation/state/items_notifier.dart';
+import 'package:shopping_list_calculator/features/items/presentation/widgets/item_card.dart';
+import 'package:shopping_list_calculator/features/items/presentation/widgets/add_item_dialog.dart';
+import 'package:shopping_list_calculator/features/items/presentation/widgets/edit_item_dialog.dart';
+import 'package:shopping_list_calculator/features/items/presentation/widgets/budget_summary_bar.dart';
+import 'package:shopping_list_calculator/shared/widgets/confirm_delete_dialog.dart';
+
+class ShoppingListScreen extends ConsumerWidget {
+  final int listId;
+
+  const ShoppingListScreen({super.key, required this.listId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final listsAsync = ref.watch(shoppingListsProvider);
+    final itemsAsync = ref.watch(listItemsProvider(listId));
+    final totalSpent = ref.watch(listTotalProvider(listId));
+    final theme = Theme.of(context);
+
+    return listsAsync.when(
+      data: (lists) {
+        final currentList = lists.firstWhere((l) => l.id == listId);
+
+        return Scaffold(
+          appBar: AppBar(
+            title: Text('${currentList.emoji} ${currentList.name}'),
+          ),
+          body: Column(
+            children: [
+              Expanded(
+                child: itemsAsync.when(
+                  data: (items) {
+                    if (items.isEmpty) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text('📦', style: TextStyle(fontSize: 64)),
+                            const SizedBox(height: kSpaceMD),
+                            Text(
+                              'Your list is empty.',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            Text(
+                              'Tap + to add items.',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                    return ListView.separated(
+                      padding: const EdgeInsets.all(kSpaceMD),
+                      itemCount: items.length,
+                      separatorBuilder: (_, __) =>
+                          const SizedBox(height: kSpaceSM),
+                      itemBuilder: (context, index) {
+                        final item = items[index];
+                        return ItemCard(
+                          item: item,
+                          currencyUnit: currentList.currencyUnit,
+                          onLongPress: () async {
+                            final updated = await showDialog<dynamic>(
+                              context: context,
+                              builder: (_) => EditItemDialog(item: item),
+                            );
+                            if (updated != null) {
+                              ref
+                                  .read(listItemsProvider(listId).notifier)
+                                  .updateItem(updated);
+                            }
+                          },
+                          onDelete: () async {
+                            final confirmed = await showDialog<bool>(
+                              context: context,
+                              builder: (_) => const ConfirmDeleteDialog(
+                                title: 'Delete Item?',
+                                content: 'This action cannot be undone.',
+                              ),
+                            );
+                            if (confirmed == true) {
+                              ref
+                                  .read(listItemsProvider(listId).notifier)
+                                  .deleteItem(item.id);
+                            }
+                          },
+                        );
+                      },
+                    );
+                  },
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (err, stack) => Center(child: Text('Error: $err')),
+                ),
+              ),
+              BudgetSummaryBar(
+                budget: currentList.budget,
+                spent: totalSpent,
+                currencyUnit: currentList.currencyUnit,
+              ),
+            ],
+          ),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () async {
+              final result = await showDialog<Map<String, dynamic>>(
+                context: context,
+                builder: (_) => const AddItemDialog(),
+              );
+              if (result != null) {
+                ref
+                    .read(listItemsProvider(listId).notifier)
+                    .addItem(
+                      name: result['name'],
+                      emoji: result['emoji'],
+                      price: result['price'],
+                    );
+              }
+            },
+            child: const Icon(Icons.add),
+          ),
+        );
+      },
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (err, stack) => Scaffold(body: Center(child: Text('Error: $err'))),
+    );
+  }
+}

@@ -1,0 +1,1 @@
+enum AestheticStyle { glassmorphism, neumorphism }
