@@ -21,7 +21,7 @@ class HomeScreen extends ConsumerWidget {
 
     return AestheticScaffold(
       appBar: AppBar(
-        title: const Text('🛒 My Lists'),
+        title: const Text('🛒 My Shopping Lists'),
         actions: [
           IconButton(
             icon: Icon(
@@ -94,6 +94,24 @@ class HomeScreen extends ConsumerWidget {
                 list: list,
                 totalExpenses: totalExpenses,
                 onTap: () => context.push('/list/${list.id}'),
+                onEdit: () async {
+                  final result = await showDialog<Map<String, dynamic>>(
+                    context: context,
+                    builder: (_) => AddListDialog(list: list),
+                  );
+                  if (result != null) {
+                    ref
+                        .read(shoppingListsProvider.notifier)
+                        .updateList(
+                          list.copyWith(
+                            name: result['name'],
+                            emoji: result['emoji'],
+                            budget: result['budget'],
+                            currencyUnit: result['currencyUnit'],
+                          ),
+                        );
+                  }
+                },
                 onDelete: () async {
                   final confirmed = await showDialog<bool>(
                     context: context,

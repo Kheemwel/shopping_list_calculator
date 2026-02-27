@@ -36,4 +36,8 @@ class ShoppingLists extends _$ShoppingLists {
   Future<void> deleteList(int id) async {
     await _repo.delete(id);
   }
+
+  Future<void> updateList(ShoppingList list) async {
+    await _repo.insert(list);
+  }
 }

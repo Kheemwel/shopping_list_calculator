@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
 import 'package:shopping_list_calculator/features/shopping_list/presentation/state/shopping_list_notifier.dart';
+import 'package:shopping_list_calculator/features/shopping_list/presentation/widgets/add_list_dialog.dart';
 import 'package:shopping_list_calculator/features/items/presentation/state/items_notifier.dart';
 import 'package:shopping_list_calculator/features/items/presentation/widgets/item_card.dart';
 import 'package:shopping_list_calculator/features/items/presentation/widgets/add_item_dialog.dart';
@@ -29,6 +30,30 @@ class ShoppingListScreen extends ConsumerWidget {
         return AestheticScaffold(
           appBar: AppBar(
             title: Text('${currentList.emoji} ${currentList.name}'),
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: () async {
+                  final result = await showDialog<Map<String, dynamic>>(
+                    context: context,
+                    builder: (_) => AddListDialog(list: currentList),
+                  );
+                  if (result != null) {
+                    ref
+                        .read(shoppingListsProvider.notifier)
+                        .updateList(
+                          currentList.copyWith(
+                            name: result['name'],
+                            emoji: result['emoji'],
+                            budget: result['budget'],
+                            currencyUnit: result['currencyUnit'],
+                          ),
+                        );
+                  }
+                },
+              ),
+              const SizedBox(width: kSpaceSM),
+            ],
           ),
           body: itemsAsync.when(
             data: (items) {
@@ -71,7 +96,7 @@ class ShoppingListScreen extends ConsumerWidget {
                   return ItemCard(
                     item: item,
                     currencyUnit: currentList.currencyUnit,
-                    onLongPress: () async {
+                    onEdit: () async {
                       final updated = await showDialog<dynamic>(
                         context: context,
                         builder: (_) => EditItemDialog(item: item),

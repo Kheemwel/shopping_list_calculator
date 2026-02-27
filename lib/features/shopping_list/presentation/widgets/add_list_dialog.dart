@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:shopping_list_calculator/core/theme/app_spacing.dart';
+import 'package:shopping_list_calculator/features/shopping_list/domain/entities/shopping_list.dart';
 import 'package:shopping_list_calculator/shared/widgets/emoji_selector.dart';
 import 'package:shopping_list_calculator/shared/widgets/unit_selector.dart';
 
 import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart';
 
 class AddListDialog extends StatefulWidget {
-  const AddListDialog({super.key});
+  final ShoppingList? list;
+  const AddListDialog({super.key, this.list});
 
   @override
   State<AddListDialog> createState() => _AddListDialogState();
@@ -14,10 +16,21 @@ class AddListDialog extends StatefulWidget {
 
 class _AddListDialogState extends State<AddListDialog> {
   final _formKey = GlobalKey<FormState>();
-  String _emoji = '🛒';
-  String _currencyUnit = '₱';
-  final _nameController = TextEditingController();
-  final _budgetController = TextEditingController();
+  late String _emoji;
+  late String _currencyUnit;
+  late final TextEditingController _nameController;
+  late final TextEditingController _budgetController;
+
+  @override
+  void initState() {
+    super.initState();
+    _emoji = widget.list?.emoji ?? '🛒';
+    _currencyUnit = widget.list?.currencyUnit ?? '₱';
+    _nameController = TextEditingController(text: widget.list?.name);
+    _budgetController = TextEditingController(
+      text: widget.list?.budget.toString() ?? '',
+    );
+  }
 
   @override
   void dispose() {
@@ -31,7 +44,9 @@ class _AddListDialogState extends State<AddListDialog> {
     final theme = Theme.of(context);
 
     return AestheticDialog(
-      title: const Text('Add Shopping List'),
+      title: Text(
+        widget.list == null ? 'Add Shopping List' : 'Edit Shopping List',
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
@@ -54,7 +69,7 @@ class _AddListDialogState extends State<AddListDialog> {
             }
           },
           child: Text(
-            'Save',
+            widget.list == null ? 'Save' : 'Update',
             style: TextStyle(
               color: theme.colorScheme.primary,
               fontWeight: FontWeight.bold,

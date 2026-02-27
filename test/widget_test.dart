@@ -8,6 +8,6 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: ShoppingListApp()));
 
     // Basic check to see if the app title is present
-    expect(find.text('🛒 My Lists'), findsOneWidget);
+    expect(find.text('🛒 My Shopping Lists'), findsOneWidget);
   });
 }

@@ -6,14 +6,14 @@ import 'package:shopping_list_calculator/shared/widgets/aesthetic_container.dart
 class ItemCard extends StatelessWidget {
   final ShoppingItem item;
   final String currencyUnit;
-  final VoidCallback onLongPress;
+  final VoidCallback onEdit;
   final VoidCallback onDelete;
 
   const ItemCard({
     super.key,
     required this.item,
     required this.currencyUnit,
-    required this.onLongPress,
+    required this.onEdit,
     required this.onDelete,
   });
 
@@ -23,12 +23,26 @@ class ItemCard extends StatelessWidget {
 
     return Dismissible(
       key: Key('item_${item.id}'),
-      direction: DismissDirection.endToStart,
-      confirmDismiss: (_) async {
-        onDelete();
+      direction: DismissDirection.horizontal,
+      confirmDismiss: (direction) async {
+        if (direction == DismissDirection.endToStart) {
+          onDelete();
+        } else if (direction == DismissDirection.startToEnd) {
+          onEdit();
+        }
         return false;
       },
       background: Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.only(left: kSpaceLG),
+        margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
+        decoration: BoxDecoration(
+          color: Colors.blue.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: const Icon(Icons.edit_outlined, color: Colors.white, size: 24),
+      ),
+      secondaryBackground: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: kSpaceLG),
         margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
@@ -39,7 +53,6 @@ class ItemCard extends StatelessWidget {
         child: const Icon(Icons.delete_outline, color: Colors.white, size: 24),
       ),
       child: AestheticContainer(
-        onLongPress: onLongPress,
         padding: const EdgeInsets.symmetric(
           horizontal: kSpaceMD,
           vertical: kSpaceSM,

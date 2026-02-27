@@ -8,6 +8,7 @@ class ShoppingListCard extends StatelessWidget {
   final double totalExpenses;
   final VoidCallback onTap;
   final VoidCallback onDelete;
+  final VoidCallback onEdit;
 
   const ShoppingListCard({
     super.key,
@@ -15,6 +16,7 @@ class ShoppingListCard extends StatelessWidget {
     required this.totalExpenses,
     required this.onTap,
     required this.onDelete,
+    required this.onEdit,
   });
 
   @override
@@ -24,12 +26,26 @@ class ShoppingListCard extends StatelessWidget {
 
     return Dismissible(
       key: Key('list_${list.id}'),
-      direction: DismissDirection.endToStart,
-      confirmDismiss: (_) async {
-        onDelete();
+      direction: DismissDirection.horizontal,
+      confirmDismiss: (direction) async {
+        if (direction == DismissDirection.endToStart) {
+          onDelete();
+        } else if (direction == DismissDirection.startToEnd) {
+          onEdit();
+        }
         return false;
       },
       background: Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.only(left: kSpaceLG),
+        margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
+        decoration: BoxDecoration(
+          color: Colors.blue.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: const Icon(Icons.edit_outlined, color: Colors.white, size: 28),
+      ),
+      secondaryBackground: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: kSpaceLG),
         margin: const EdgeInsets.symmetric(vertical: kSpaceXS),
